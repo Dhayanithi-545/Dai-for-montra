@@ -7,6 +7,7 @@ Handles initialize handshake, list_tools, and call_tool per the Model Context Pr
 from __future__ import annotations
 
 import json
+import logging
 import os
 import sys
 from contextlib import AsyncExitStack
@@ -21,6 +22,7 @@ from mcp.types import CallToolResult, Tool
 from app.config.settings import settings
 
 BACKEND_DIR = Path(__file__).resolve().parents[3]
+logger = logging.getLogger(__name__)
 
 
 class MCPClient:
@@ -114,10 +116,7 @@ class MCPClient:
                 lines.append(f"Arguments schema: {json.dumps(tool.inputSchema)}")
             lines.append("")
 
-        lines.append(
-            "Models: Dhaya Volt, Glide Pro X, EV-9 Titan\n"
-            "Plants: Chennai Plant, Hyderabad Plant"
-        )
+        
         return "\n".join(lines)
 
     @classmethod
@@ -125,8 +124,34 @@ class MCPClient:
         if not cls._session:
             raise RuntimeError("MCP client is not connected. Call MCPClient.connect() first.")
 
-        result: CallToolResult = await cls._session.call_tool(tool_name, arguments)
-        return cls._parse_tool_result(result)
+        logger.info(
+            "Calling MCP tool %s with arguments=%s",
+            tool_name,
+            json.dumps(arguments, default=str),
+        )
+
+        try:
+            result: CallToolResult = await cls._session.call_tool(tool_name, arguments)
+        except Exception:
+            logger.exception(
+                "MCP transport call failed for tool=%s with arguments=%s",
+                tool_name,
+                json.dumps(arguments, default=str),
+            )
+            raise
+
+        parsed_result = cls._parse_tool_result(result)
+        if parsed_result.get("error"):
+            logger.error(
+                "MCP tool returned error for tool=%s with arguments=%s: %s",
+                tool_name,
+                json.dumps(arguments, default=str),
+                parsed_result["error"],
+            )
+        else:
+            logger.info("MCP tool succeeded for tool=%s", tool_name)
+
+        return parsed_result
 
     @classmethod
     def _stdio_params(cls) -> StdioServerParameters:

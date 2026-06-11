@@ -5,6 +5,7 @@ import PieChartWidget from "./PieChartWidget";
 import TableWidget from "./TableWidget";
 import TelematicsChartWidget from "./TelematicsChartWidget";
 import TemperatureChartWidget from "./TemperatureChartWidget";
+import AreaChartWidget from "./AreaChartWidget";
 
 function WidgetRenderer({ widgets }) {
   if (!widgets?.length) return null;
@@ -70,6 +71,15 @@ function Widget({ widget }) {
         <TemperatureChartWidget
           title={widget.title}
           data={widget.data}
+        />
+      );
+      case "area_chart":
+      return (
+        <AreaChartWidget
+          title={widget.title}
+          data={widget.data}
+          xKey={widget.xKey}
+          yKey={widget.yKey}
         />
       );
     default:

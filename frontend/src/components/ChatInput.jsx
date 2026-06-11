@@ -53,7 +53,7 @@ function ChatInput({ onSend, loading }) {
           onKeyDown={handleKeyDown}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
-          placeholder="Ask DAI about vehicles, reports, or manufacturing data..."
+          placeholder="Ask AIRA about vehicles, reports, or manufacturing data..."
           rows={1}
           style={styles.textarea}
           disabled={loading}

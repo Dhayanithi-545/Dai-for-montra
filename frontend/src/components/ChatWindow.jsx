@@ -29,7 +29,7 @@ function EmptyState() {
           <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
         </svg>
       </div>
-      <p style={styles.emptyTitle}>Ask DAI anything</p>
+      <p style={styles.emptyTitle}>Ask AIRA anything</p>
       <p style={styles.emptySubtitle}>Vehicle details · Manufacturing reports · Dhaya Electric data</p>
     </div>
   );

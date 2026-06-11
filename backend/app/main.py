@@ -10,16 +10,12 @@ from app.api.chat import (
     router as chat_router
 )
 
-from app.database.mongodb import (
-    MongoDB
-)
-
 from app.mcp.client.mcp_client import (
     MCPClient
 )
 
 app = FastAPI(
-    title="Dai AI Agent for Dhaya Electric :)"
+    title="AIRA AI Agent for Dhaya Electric :)"
 )
 
 # CORS
@@ -45,7 +41,6 @@ app.add_middleware(
 )
 async def startup():
 
-    MongoDB.connect()
     await MCPClient.connect()
 
 
@@ -55,7 +50,6 @@ async def startup():
 async def shutdown():
 
     await MCPClient.disconnect()
-    MongoDB.close()
 
 
 app.include_router(
@@ -69,5 +63,5 @@ def root():
 
     return {
         "message":
-        "Dai Backend Running"
+        "AIRA Backend Running"
     }

@@ -105,9 +105,9 @@ function MessageBubble({ role, content, widgets, insights, isLast }) {
         animation: isLast ? "fadeInUp 0.28s ease both" : "none",
       }}
     >
-      {/* DAI avatar on the left */}
+      {/* AIRA avatar on the left */}
       {!isUser && (
-        <div style={styles.avatarDAI}>
+        <div style={styles.avatarAIRA}>
           <Bot size={14} color="#00D4FF" />
         </div>
       )}
@@ -115,7 +115,7 @@ function MessageBubble({ role, content, widgets, insights, isLast }) {
       <div style={{ display: "flex", flexDirection: "column", alignItems: isUser ? "flex-end" : "flex-start", maxWidth: isUser ? "70%" : "75%" }}>
         <div
           style={{
-            ...(isUser ? styles.userBubble : styles.daiBubble),
+            ...(isUser ? styles.userBubble : styles.AIRABubble),
           }}
         >
           {isUser ? (
@@ -153,7 +153,7 @@ const styles = {
     gap: "10px",
     marginBottom: "20px",
   },
-  avatarDAI: {
+  avatarAIRA: {
     width: "30px",
     height: "30px",
     borderRadius: "50%",
@@ -184,7 +184,7 @@ const styles = {
     lineHeight: 1.65,
     wordBreak: "break-word",
   },
-  daiBubble: {
+  AIRABubble: {
     background: "var(--bg-elevated)",
     border: "1px solid var(--border)",
     borderRadius: "18px 18px 18px 4px",

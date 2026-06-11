@@ -54,7 +54,7 @@ function ChatPage({ initialQuery, onBack }) {
   };
 
   return (
-    <div className="dai-app">
+    <div className="AIRA-app">
       {/* ── LEFT PANEL (75%) ── */}
       <div style={styles.leftPanel}>
         {/* Header */}
@@ -70,7 +70,7 @@ function ChatPage({ initialQuery, onBack }) {
             <div style={styles.logoMark}>
               <Zap size={16} color="#00D4FF" fill="#00D4FF" />
             </div>
-            <span style={styles.logoText}>DAI</span>
+            <span style={styles.logoText}>AIRA</span>
             <span style={styles.logoSub}>Dhaya AI</span>
           </div>
           <div style={styles.headerRight}>

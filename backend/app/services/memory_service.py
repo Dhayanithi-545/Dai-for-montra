@@ -1,30 +1,28 @@
 from datetime import datetime
 
-from app.database.mongodb import MongoDB
-
 
 class MemoryService:
+    """In-memory conversation context storage."""
 
-    COLLECTION_NAME = "conversation_memory"
-    DEFAULT_SESSION_ID = "default_user"
-
-    @classmethod
-    def _collection(cls):
-        return MongoDB.get_database()[cls.COLLECTION_NAME]
+    # In-memory storage
+    _context = {
+        "last_vehicle_id": None,
+        "last_model_name": None,
+        "last_plant": None,
+        "last_intent": None,
+        "last_query": None,
+        "updated_at": None,
+    }
 
     @classmethod
     async def get_context(cls) -> dict:
-        memory = cls._collection().find_one(
-            {"session_id": cls.DEFAULT_SESSION_ID}
-        )
-        if not memory:
-            return {}
+        """Get stored conversation context."""
         return {
-            "last_vehicle_id": memory.get("last_vehicle_id"),
-            "last_model_name": memory.get("last_model_name"),
-            "last_plant": memory.get("last_plant"),
-            "last_intent": memory.get("last_intent"),
-            "last_query": memory.get("last_query"),
+            "last_vehicle_id": cls._context.get("last_vehicle_id"),
+            "last_model_name": cls._context.get("last_model_name"),
+            "last_plant": cls._context.get("last_plant"),
+            "last_intent": cls._context.get("last_intent"),
+            "last_query": cls._context.get("last_query"),
         }
 
     @classmethod
@@ -37,23 +35,18 @@ class MemoryService:
         intent=None,
         query=None,
     ):
-        updates = {"updated_at": datetime.utcnow()}
+        """Save conversation context to in-memory storage."""
         if vehicle_id:
-            updates["last_vehicle_id"] = vehicle_id
+            cls._context["last_vehicle_id"] = vehicle_id
         if model_name:
-            updates["last_model_name"] = model_name
+            cls._context["last_model_name"] = model_name
         if plant:
-            updates["last_plant"] = plant
+            cls._context["last_plant"] = plant
         if intent:
-            updates["last_intent"] = intent
+            cls._context["last_intent"] = intent
         if query:
-            updates["last_query"] = query
-
-        cls._collection().update_one(
-            {"session_id": cls.DEFAULT_SESSION_ID},
-            {"$set": updates},
-            upsert=True,
-        )
+            cls._context["last_query"] = query
+        cls._context["updated_at"] = datetime.utcnow()
 
     @classmethod
     async def save_vehicle_context(cls, vehicle_id: str):

@@ -6,7 +6,7 @@ const PLACEHOLDERS = [
   "What's the battery life on the Glide Pro hoverboard TN-EV-404?",
   "Show me the Chennai Plant manufacturing report...",
   "Give me the fleet summary",
-  "Ask DAI anything about Dhaya Electric...",
+  "Ask AIRA anything about Dhaya Electric...",
 ];
 
 /* ─── tiny animated grid background ─── */
@@ -170,7 +170,7 @@ export default function LandingPage({ onNavigateToChat }) {
         .landing-page input:focus { outline: none; }
         @media (max-width: 900px) {
           .landing-page .nav-links { display: none !important; }
-          .landing-page .dai-feature-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+          .landing-page .AIRA-feature-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
           .landing-page .sustain-grid { grid-template-columns: repeat(2, 1fr) !important; }
         }
         @media (max-width: 600px) {
@@ -210,7 +210,7 @@ export default function LandingPage({ onNavigateToChat }) {
             onMouseEnter={e => { e.currentTarget.style.background = "#00D4FF"; e.currentTarget.style.color = "#000"; }}
             onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#00D4FF"; }}
           >
-            Open DAI <ArrowRight size={13} style={{ display: "inline", marginLeft: 4 }} />
+            Open AIRA <ArrowRight size={13} style={{ display: "inline", marginLeft: 4 }} />
           </button>
         </div>
       </nav>
@@ -264,7 +264,7 @@ export default function LandingPage({ onNavigateToChat }) {
                 }}
                 onClick={handleSubmit}
               >
-                <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: 14, marginRight: 6 }}>Ask DAI</span>
+                <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: 14, marginRight: 6 }}>Ask AIRA</span>
                 <ArrowRight size={15} />
               </button>
             </div>
@@ -295,7 +295,7 @@ export default function LandingPage({ onNavigateToChat }) {
         <div style={s.marqueeTrack}>
           {[...Array(2)].map((_, gi) => (
             <div key={gi} style={s.marqueeInner}>
-              {["E-Bicycle", "Hoverboard", "E-Truck", "E-Scooter", "E-Motorcycle", "Solar Roof Car", "Zero Emissions", "Made in India", "Smart Battery", "DAI Powered"].map((t, i) => (
+              {["E-Bicycle", "Hoverboard", "E-Truck", "E-Scooter", "E-Motorcycle", "Solar Roof Car", "Zero Emissions", "Made in India", "Smart Battery", "AIRA Powered"].map((t, i) => (
                 <span key={i} style={s.marqueeItem}>
                   <span style={s.marqueeDot}>⚡</span> {t}
                 </span>
@@ -317,29 +317,29 @@ export default function LandingPage({ onNavigateToChat }) {
         </div>
       </section>
 
-      {/* ── DAI FEATURE SECTION ── */}
+      {/* ── AIRA FEATURE SECTION ── */}
       <section style={{ ...s.section, background: "#13161B", borderTop: "1px solid #1E2530", borderBottom: "1px solid #1E2530" }}>
         <div style={s.sectionInner}>
-          <div className="dai-feature-grid" style={s.daiFeatureGrid}>
-            <div style={s.daiLeft}>
-              <div style={s.sectionLabel} className="reveal-up">Meet DAI</div>
+          <div className="AIRA-feature-grid" style={s.AIRAFeatureGrid}>
+            <div style={s.AIRALeft}>
+              <div style={s.sectionLabel} className="reveal-up">Meet AIRA</div>
               <h2 style={{ ...s.sectionTitle, marginBottom: 16 }} className="reveal-up">Your internal AI, built for Dhaya.</h2>
               <p style={{ ...s.sectionSub, marginBottom: 40 }} className="reveal-up">
-                DAI (Dhaya AI) connects every employee to real-time vehicle data, manufacturing reports, and production analytics — in plain language, instantly.
+                AIRA (Dhaya AI) connects every employee to real-time vehicle data, manufacturing reports, and production analytics — in plain language, instantly.
               </p>
               <div style={s.featureList}>
                 <Feature icon="🔍" title="Vehicle Intelligence" body="Instant specs, comparisons, and technical data for every model in our fleet." delay={100} />
                 <Feature icon="📊" title="Manufacturing Reports" body="Live production metrics, defect rates, cycle times, and shift summaries." delay={200} />
-                <Feature icon="🛠️" title="MCP Trace Visibility" body="Every step DAI takes is logged and visible — full transparency into AI reasoning." delay={300} />
+                <Feature icon="🛠️" title="MCP Trace Visibility" body="Every step AIRA takes is logged and visible — full transparency into AI reasoning." delay={300} />
                 <Feature icon="⚡" title="Real-Time Queries" body="Ask in natural language. Get structured answers with markdown, tables, and code." delay={400} />
               </div>
             </div>
-            <div style={s.daiRight} className="reveal-up">
+            <div style={s.AIRARight} className="reveal-up">
               {/* Mini chat preview */}
               <div style={s.chatPreview}>
                 <div style={s.cpHeader}>
                   <div style={s.cpDot} />
-                  <span style={s.cpTitle}>DAI — Dhaya AI</span>
+                  <span style={s.cpTitle}>AIRA — Dhaya AI</span>
                   <span style={s.cpOnline}>● Online</span>
                 </div>
                 <div style={s.cpBody}>
@@ -368,7 +368,7 @@ export default function LandingPage({ onNavigateToChat }) {
                   onMouseEnter={e => e.currentTarget.style.background = "#00D4FF22"}
                   onMouseLeave={e => e.currentTarget.style.background = "transparent"}
                 >
-                  Open full DAI interface <ChevronRight size={13} style={{ display: "inline", marginLeft: 4 }} />
+                  Open full AIRA interface <ChevronRight size={13} style={{ display: "inline", marginLeft: 4 }} />
                 </button>
               </div>
             </div>
@@ -402,7 +402,7 @@ export default function LandingPage({ onNavigateToChat }) {
         <GridBg />
         <div style={{ position: "relative", zIndex: 1, textAlign: "center", maxWidth: 620, margin: "0 auto", padding: "0 24px" }}>
           <h2 style={{ ...s.heroTitle, fontSize: "clamp(28px, 4vw, 48px)", marginBottom: 16 }} className="reveal-up">
-            Ready to talk to <span style={s.heroAccent}>DAI?</span>
+            Ready to talk to <span style={s.heroAccent}>AIRA?</span>
           </h2>
           <p style={{ ...s.heroSub, marginBottom: 36 }} className="reveal-up">
             Your internal AI assistant is live. Ask about any vehicle, report, or manufacturing metric.
@@ -414,7 +414,7 @@ export default function LandingPage({ onNavigateToChat }) {
             onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-3px)"; e.currentTarget.style.boxShadow = "0 12px 40px rgba(0,212,255,0.4)"; }}
             onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "0 4px 24px rgba(0,212,255,0.25)"; }}
           >
-            <Zap size={17} fill="#000" /> &nbsp; Launch DAI
+            <Zap size={17} fill="#000" /> &nbsp; Launch AIRA
           </button>
         </div>
       </section>
@@ -504,10 +504,10 @@ const s = {
   specLabel: { fontSize: 12, color: "#4A5060", fontFamily: "'JetBrains Mono', monospace" },
   specValue: { fontSize: 13, fontFamily: "'JetBrains Mono', monospace", fontWeight: 500 },
 
-  /* DAI section */
-  daiFeatureGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 72, alignItems: "center" },
-  daiLeft: {},
-  daiRight: {},
+  /* AIRA section */
+  AIRAFeatureGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 72, alignItems: "center" },
+  AIRALeft: {},
+  AIRARight: {},
   featureList: { display: "flex", flexDirection: "column", gap: 24 },
   featureRow: { display: "flex", gap: 16, alignItems: "flex-start" },
   featureIcon: { fontSize: 22, flexShrink: 0, marginTop: 2 },
